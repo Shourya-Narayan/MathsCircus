@@ -112,6 +112,8 @@ code {
   background: var(--bg-panel);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, #38bdf8, #818cf8, #34d399, #fbbf24, #f472b6, #a78bfa) 1;
   border-bottom: 1px solid var(--border);
   position: relative;
   z-index: 40;
@@ -181,6 +183,26 @@ code {
   color: var(--text);
   background: var(--surface-hover);
   box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+.mode-btn[data-view="constellation"].active {
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--cyan);
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.48);
+}
+.mode-btn[data-view="problems"].active {
+  background: rgba(251, 191, 36, 0.15);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.45);
+}
+.mode-btn[data-view="visualizers"].active {
+  background: rgba(52, 211, 153, 0.15);
+  color: var(--green);
+  box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.45);
+}
+.mode-btn[data-view="exam"].active {
+  background: rgba(244, 114, 182, 0.15);
+  color: var(--pink);
+  box-shadow: inset 0 0 0 1px rgba(244, 114, 182, 0.45);
 }
 .nav-count {
   font-style: normal;
@@ -311,21 +333,24 @@ code {
 /* Constellation Edges */
 .edge-path {
   fill: none;
-  stroke: var(--edge-stroke);
-  stroke-width: 1.6;
-  transition: opacity 0.3s ease, stroke 0.3s ease, stroke-width 0.3s ease;
+  stroke: var(--edge-col, var(--edge-stroke));
+  stroke-opacity: 0.48;
+  stroke-width: 1.75;
+  transition: opacity 0.3s ease, stroke 0.3s ease, stroke-width 0.3s ease, stroke-opacity 0.3s ease;
 }
 .edge-path.dimmed { opacity: 0.11; }
 .edge-path.lit-gold {
   stroke: var(--gold);
-  stroke-width: 2.8;
-  opacity: 0.96;
+  stroke-opacity: 1;
+  stroke-width: 2.9;
+  opacity: 0.98;
   filter: url(#glow-gold);
 }
 .edge-path.lit-cyan {
   stroke: var(--cyan);
+  stroke-opacity: 0.95;
   stroke-width: 2.4;
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 /* Constellation Nodes */
@@ -334,19 +359,40 @@ code {
   transition: opacity 0.3s ease, filter 0.3s ease;
 }
 .const-node.dimmed {
-  opacity: 0.2;
-  filter: saturate(0.25);
+  opacity: 0.17;
+  filter: saturate(0.2);
 }
 .const-node:hover .node-card {
-  stroke: var(--cyan);
-  stroke-width: 2;
+  stroke: var(--node-col, var(--cyan));
+  stroke-opacity: 1;
+  stroke-width: 2.2;
+}
+.const-node:hover .node-halo {
+  stroke: var(--node-col, var(--cyan));
+  stroke-opacity: 0.5;
 }
 .node-card {
   fill: var(--node-bg);
-  stroke: var(--node-stroke);
-  stroke-width: 1.4;
+  stroke: var(--node-col, var(--node-stroke));
+  stroke-opacity: 0.52;
+  stroke-width: 1.5;
   rx: 13;
-  transition: stroke 0.2s ease, stroke-width 0.2s ease, fill 0.2s ease;
+  transition: stroke 0.2s ease, stroke-width 0.2s ease, stroke-opacity 0.2s ease, fill 0.2s ease;
+}
+.node-tint {
+  fill: var(--node-col, var(--cyan));
+  fill-opacity: 0.085;
+  rx: 13;
+  pointer-events: none;
+}
+[data-theme="light"] .node-tint {
+  fill-opacity: 0.07;
+}
+.node-accent-bar {
+  fill: var(--node-col, var(--cyan));
+  fill-opacity: 0.9;
+  rx: 2;
+  pointer-events: none;
 }
 .node-halo {
   fill: none;
@@ -354,56 +400,67 @@ code {
   stroke-width: 2;
   rx: 17;
   pointer-events: none;
+  transition: stroke-opacity 0.2s ease;
 }
 .const-node.selected .node-card {
-  stroke: var(--cyan);
-  stroke-width: 2.4;
+  stroke: var(--node-col, var(--cyan));
+  stroke-opacity: 1;
+  stroke-width: 2.5;
 }
 .const-node.selected .node-halo {
-  stroke: var(--cyan);
-  stroke-opacity: 0.55;
+  stroke: var(--node-col, var(--cyan));
+  stroke-opacity: 0.65;
   filter: url(#glow-cyan);
 }
 .const-node.spot-direct .node-card {
   stroke: var(--gold);
-  stroke-width: 2.6;
+  stroke-opacity: 1;
+  stroke-width: 2.7;
 }
 .const-node.spot-direct .node-halo {
   stroke: var(--gold);
-  stroke-opacity: 0.85;
+  stroke-opacity: 0.9;
   filter: url(#glow-gold);
 }
 .const-node.spot-ancestor .node-card {
   stroke: var(--cyan);
-  stroke-width: 2.1;
+  stroke-opacity: 1;
+  stroke-width: 2.2;
 }
 .const-node.spot-ancestor .node-halo {
   stroke: var(--cyan);
-  stroke-opacity: 0.45;
+  stroke-opacity: 0.55;
 }
 .node-dot { transition: r 0.2s ease; }
 .node-label {
   fill: var(--text);
-  font-size: 12.5px;
+  font-size: 12.4px;
   font-weight: 600;
   pointer-events: none;
 }
 .node-sub {
   fill: var(--text-muted);
-  font-size: 10.5px;
+  font-size: 10.4px;
   font-family: var(--font-mono);
   pointer-events: none;
 }
 .node-prob-badge {
-  fill: var(--surface);
-  stroke: var(--border);
+  fill: var(--node-col, var(--cyan));
+  fill-opacity: 0.14;
+  stroke: var(--node-col, var(--border));
+  stroke-opacity: 0.42;
   rx: 7;
 }
 .node-prob-txt {
-  fill: var(--text-muted);
+  fill: var(--node-col, var(--text-muted));
   font-family: var(--font-mono);
   font-size: 9.5px;
+  font-weight: 600;
   pointer-events: none;
+}
+.unit-nebula {
+  pointer-events: none;
+  transition: opacity 0.35s ease;
 }
 
 /* Floating Problem Spotlight Bar */
@@ -1010,9 +1067,9 @@ code {
   margin: 4px 0 16px;
 }
 .prob-statement-card {
-  background: var(--bg-elev);
+  background: linear-gradient(135deg, var(--bg-elev), var(--surface));
   border: 1px solid var(--border);
-  border-left: 3px solid var(--cyan);
+  border-left: 4px solid var(--unit-accent, var(--cyan));
   border-radius: 13px;
   padding: 16px 20px;
   font-size: 14.5px;
@@ -1185,6 +1242,11 @@ code {
   border-color: var(--cyan);
   color: var(--cyan);
 }
+.viz-tab-btn[data-vtab="matrix"].active   { background: rgba(129, 140, 248, 0.16); border-color: #818cf8; color: #818cf8; }
+.viz-tab-btn[data-vtab="seq"].active      { background: rgba(52, 211, 153, 0.16);  border-color: var(--green); color: var(--green); }
+.viz-tab-btn[data-vtab="cont"].active     { background: rgba(244, 114, 182, 0.16); border-color: var(--pink); color: var(--pink); }
+.viz-tab-btn[data-vtab="gram"].active     { background: rgba(167, 139, 250, 0.16); border-color: var(--purple); color: var(--purple); }
+.viz-tab-btn[data-vtab="topology"].active { background: rgba(56, 189, 248, 0.16);  border-color: var(--cyan); color: var(--cyan); }
 .viz-tab-unit {
   font-family: var(--font-mono);
   font-size: 10.5px;
@@ -1437,6 +1499,7 @@ code {
   margin: 0 auto;
   background: var(--bg-elev);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
   border-radius: 16px;
   padding: 24px 26px;
   box-shadow: var(--shadow-md);

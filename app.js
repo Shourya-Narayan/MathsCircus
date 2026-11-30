@@ -286,12 +286,51 @@
   }
 
   function buildConstellationSVG() {
+    var svg = document.getElementById("constellation-svg");
+    var defs = svg.querySelector("defs");
     var layerRegions = document.getElementById("layer-regions");
     var layerEdges = document.getElementById("layer-edges");
     var layerNodes = document.getElementById("layer-nodes");
     layerRegions.innerHTML = "";
     layerEdges.innerHTML = "";
     layerNodes.innerHTML = "";
+
+    // Inject per-unit radial nebula gradients & unit-colored arrowheads into <defs>
+    DATA.units.forEach(function (u) {
+      if (!defs.querySelector("#nebula-" + u.id)) {
+        var rg = svgEl("radialGradient", { id: "nebula-" + u.id, cx: "50%", cy: "50%", r: "50%" });
+        rg.appendChild(svgEl("stop", { offset: "0%", "stop-color": u.color, "stop-opacity": "0.18" }));
+        rg.appendChild(svgEl("stop", { offset: "60%", "stop-color": u.color, "stop-opacity": "0.06" }));
+        rg.appendChild(svgEl("stop", { offset: "100%", "stop-color": u.color, "stop-opacity": "0" }));
+        defs.appendChild(rg);
+      }
+      if (!defs.querySelector("#arrow-" + u.id)) {
+        var mk = svgEl("marker", {
+          id: "arrow-" + u.id, viewBox: "0 0 10 10", refX: "8.5", refY: "5",
+          markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse"
+        });
+        mk.appendChild(svgEl("path", { d: "M 1 2 L 9 5 L 1 8 z", fill: u.color, "fill-opacity": "0.8" }));
+        defs.appendChild(mk);
+      }
+    });
+
+    // Soft astronomical unit nebula glows behind each of the 6 unit constellations
+    var nebulae = [
+      { id: "U1", cx: 315, cy: 148, rx: 285, ry: 125 },
+      { id: "U2", cx: 310, cy: 485, rx: 285, ry: 155 },
+      { id: "U6", cx: 295, cy: 745, rx: 230, ry: 88 },
+      { id: "U3", cx: 905, cy: 245, rx: 295, ry: 220 },
+      { id: "U4", cx: 1235, cy: 385, rx: 225, ry: 225 },
+      { id: "U5", cx: 945, cy: 675, rx: 270, ry: 125 }
+    ];
+    nebulae.forEach(function (nb) {
+      layerRegions.appendChild(svgEl("ellipse", {
+        cx: nb.cx, cy: nb.cy, rx: nb.rx, ry: nb.ry,
+        fill: "url(#nebula-" + nb.id + ")",
+        class: "unit-nebula",
+        "data-unit": nb.id
+      }));
+    });
 
     // Subtle architectural wing divider & Unit cluster headers
     var divider = svgEl("line", {
@@ -326,11 +365,12 @@
       layerRegions.appendChild(grp);
     });
 
-    // Render all 44 directed edges with smooth quadratic Bézier curves
+    // Render all 44 directed edges with smooth quadratic Bézier curves tinted by unit color
     DATA.edges.forEach(function (edge, idx) {
       var a = NODE_MAP[edge.from];
       var b = NODE_MAP[edge.to];
       if (!a || !b) return;
+      var uFrom = UNIT_MAP[a.unit];
       var dx = b.x - a.x;
       var dy = b.y - a.y;
       var dist = Math.hypot(dx, dy) || 1;
@@ -350,20 +390,23 @@
       var path = svgEl("path", {
         d: "M " + sx.toFixed(1) + " " + sy.toFixed(1) + " Q " + mx.toFixed(1) + " " + my.toFixed(1) + " " + ex.toFixed(1) + " " + ey.toFixed(1),
         class: "edge-path",
+        style: "--edge-col:" + uFrom.color,
         "data-from": edge.from,
         "data-to": edge.to,
+        "data-from-unit": a.unit,
         "data-idx": idx,
-        "marker-end": "url(#arrow-normal)"
+        "marker-end": "url(#arrow-" + a.unit + ")"
       });
       layerEdges.appendChild(path);
     });
 
-    // Render all 28 theorem nodes
+    // Render all 28 theorem nodes with rich unit color accents
     DATA.nodes.forEach(function (node) {
       var u = UNIT_MAP[node.unit];
       var pCount = (NODE_PROBLEMS[node.id] || []).length;
       var g = svgEl("g", {
         class: "const-node",
+        style: "--node-col:" + u.color,
         "data-id": node.id,
         "data-unit": node.unit,
         transform: "translate(" + node.x + "," + node.y + ")"
@@ -379,35 +422,47 @@
         width: NODE_W, height: NODE_H,
         class: "node-card"
       });
+      var tint = svgEl("rect", {
+        x: -NODE_W / 2, y: -NODE_H / 2,
+        width: NODE_W, height: NODE_H,
+        class: "node-tint"
+      });
+      var accentBar = svgEl("rect", {
+        x: -NODE_W / 2 + 2.5, y: -NODE_H / 2 + 8,
+        width: 3.5, height: NODE_H - 16,
+        class: "node-accent-bar"
+      });
       var dot = svgEl("circle", {
-        cx: -NODE_W / 2 + 13, cy: -8, r: 4.2,
+        cx: -NODE_W / 2 + 15, cy: -8, r: 4.2,
         fill: u.color, class: "node-dot"
       });
       var lbl = svgEl("text", {
-        x: -NODE_W / 2 + 23, y: -4,
+        x: -NODE_W / 2 + 24, y: -4,
         class: "node-label"
       });
       lbl.textContent = node.short;
 
       var sub = svgEl("text", {
-        x: -NODE_W / 2 + 13, y: 15,
+        x: -NODE_W / 2 + 14, y: 15,
         class: "node-sub"
       });
       sub.textContent = node.unit + " · " + node.pages;
 
       g.appendChild(halo);
       g.appendChild(card);
+      g.appendChild(tint);
+      g.appendChild(accentBar);
       g.appendChild(dot);
       g.appendChild(lbl);
       g.appendChild(sub);
 
       if (pCount > 0) {
         var bRect = svgEl("rect", {
-          x: NODE_W / 2 - 40, y: 4, width: 32, height: 16,
+          x: NODE_W / 2 - 39, y: 4, width: 31, height: 16,
           class: "node-prob-badge"
         });
         var bTxt = svgEl("text", {
-          x: NODE_W / 2 - 24, y: 15,
+          x: NODE_W / 2 - 23.5, y: 15,
           "text-anchor": "middle",
           class: "node-prob-txt"
         });
@@ -458,7 +513,8 @@
     if (!dock) return;
     var html = '<button class="unit-pill' + (state.unitFilter === "ALL" ? " active" : "") + '" data-ufilter="ALL">All Units</button>';
     DATA.units.forEach(function (u) {
-      html += '<button class="unit-pill' + (state.unitFilter === u.id ? " active" : "") + '" data-ufilter="' + u.id + '"><span class="unit-swatch" style="background:' + u.color + '"></span>' + u.id + '</button>';
+      var activeStyle = state.unitFilter === u.id ? ' style="border-color:' + u.color + ';color:' + u.color + ';background:var(--surface-hover)"' : "";
+      html += '<button class="unit-pill' + (state.unitFilter === u.id ? " active" : "") + '"' + activeStyle + ' data-ufilter="' + u.id + '"><span class="unit-swatch" style="background:' + u.color + ';box-shadow:0 0 6px ' + u.color + '"></span>' + u.id + "</button>";
     });
     dock.innerHTML = html;
     dock.querySelectorAll("[data-ufilter]").forEach(function (btn) {
@@ -518,16 +574,16 @@
       }
     });
 
-    // Update Unit Region Labels
-    document.querySelectorAll(".unit-region-tag").forEach(function (el) {
+    // Update Unit Region Labels & Radial Nebulae
+    document.querySelectorAll(".unit-region-tag, .unit-nebula").forEach(function (el) {
       var unit = el.getAttribute("data-unit");
       if (prob) {
         var hasLit = DATA.nodes.some(function (n) {
           return n.unit === unit && (directSet[n.id] || ancestorSet[n.id]);
         });
-        el.style.opacity = hasLit ? "1" : "0.18";
+        el.style.opacity = hasLit ? "1" : "0.14";
       } else if (state.unitFilter !== "ALL") {
-        el.style.opacity = unit === state.unitFilter ? "1" : "0.18";
+        el.style.opacity = unit === state.unitFilter ? "1" : "0.14";
       } else {
         el.style.opacity = "1";
       }
@@ -537,8 +593,11 @@
     document.querySelectorAll(".edge-path").forEach(function (path) {
       var from = path.getAttribute("data-from");
       var to = path.getAttribute("data-to");
+      var fromUnit = path.getAttribute("data-from-unit");
       path.classList.remove("dimmed", "lit-gold", "lit-cyan");
-      path.setAttribute("marker-end", "url(#arrow-normal)");
+      path.style.strokeOpacity = "";
+      path.style.strokeWidth = "";
+      path.setAttribute("marker-end", "url(#arrow-" + (fromUnit || "normal") + ")");
 
       if (prob) {
         var fromDirect = !!directSet[from];
@@ -558,11 +617,16 @@
         var uF = NODE_MAP[from] && NODE_MAP[from].unit;
         var uT = NODE_MAP[to] && NODE_MAP[to].unit;
         if (uF === state.unitFilter && uT === state.unitFilter) {
-          path.classList.add("lit-cyan");
-          path.setAttribute("marker-end", "url(#arrow-cyan)");
+          path.style.strokeOpacity = "0.92";
+          path.style.strokeWidth = "2.3";
         } else {
+          path.style.strokeOpacity = "";
+          path.style.strokeWidth = "";
           path.classList.add("dimmed");
         }
+      } else {
+        path.style.strokeOpacity = "";
+        path.style.strokeWidth = "";
       }
     });
 
@@ -897,7 +961,7 @@
     html += "</div></div>";
 
     html += '<h1 class="prob-title">' + escHtml(p.title) + "</h1>";
-    html += '<div class="prob-statement-card">' + formatRich(p.statement) + "</div>";
+    html += '<div class="prob-statement-card" style="--unit-accent:' + u.color + '">' + formatRich(p.statement) + "</div>";
 
     // Constellation Dependency Spotlight Strip
     html += '<div class="prob-constellation-bar">';
