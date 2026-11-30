@@ -14,7 +14,7 @@ window.MA101_PROBLEMS = [
     title: "Parameterized Linear System (α Trichotomy & Complete Solution Set)",
     nodes: ["gauss_elim", "ref_rref"],
     viz: { tab: "matrix", preset: "ps1_q1" },
-    statement: "Consider $x + 2y - 3z = 4$,\\; $3x - y + 5z = 2$,\\; $4x + y + (\\alpha^2 - 14)z = \\alpha + 2$ over $\\mathbb{R}$. Determine all $\\alpha$ giving (i) a unique solution, (ii) no solution, and (iii) infinitely many solutions, and find the complete solution set in case (iii).",
+    statement: "Consider $x + 2y - 3z = 4$, $3x - y + 5z = 2$, $4x + y + (\\alpha^2 - 14)z = \\alpha + 2$ over $\\mathbb{R}$. Determine all $\\alpha$ giving (i) a unique solution, (ii) no solution, and (iii) infinitely many solutions, and find the complete solution set in case (iii).",
     hint: "Form $[A\\mid B]$ and eliminate column 1 using $R_2 - 3R_1$ and $R_3 - 4R_1$, then notice $R_3 - R_2$ directly zeros out column 2!",
     steps: [
       "Write the augmented matrix $[A\\mid B] = \\begin{pmatrix} 1 & 2 & -3 & 4 \\\\ 3 & -1 & 5 & 2 \\\\ 4 & 1 & \\alpha^2-14 & \\alpha+2 \\end{pmatrix}$.",
@@ -36,8 +36,8 @@ window.MA101_PROBLEMS = [
       "Eliminate column 1 below $a_{11}=2$: apply $R_2 \\leftarrow R_2 - 2R_1$ ($l_{21} = 2$) and $R_3 \\leftarrow R_3 - (-3)R_1 = R_3 + 3R_1$ ($l_{31} = -3$), giving $\\begin{pmatrix} 2 & -1 & 3 \\\\ 0 & 4 & -5 \\\\ 0 & -4 & 11 \\end{pmatrix}$.",
       "Eliminate column 2 below pivot $4$: apply $R_3 \\leftarrow R_3 - (-1)R_2 = R_3 + R_2$ ($l_{32} = -1$), giving $U = \\begin{pmatrix} 2 & -1 & 3 \\\\ 0 & 4 & -5 \\\\ 0 & 0 & 6 \\end{pmatrix}$.",
       "Assemble $L = E_{21}(2)E_{31}(-3)E_{32}(-1) = \\begin{pmatrix} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ -3 & -1 & 1 \\end{pmatrix}$. Quick check: $LU = A$ holds entry-by-entry!",
-      "Forward solve $Ly = b$: $y_1 = 1$;\\; $2y_1 + y_2 = 4 \\implies y_2 = 2$;\\; $-3y_1 - y_2 + y_3 = -5 \\implies y_3 = 0$. So $y = (1, 2, 0)^T$.",
-      "Backward solve $Ux = y$: $6x_3 = 0 \\implies x_3 = 0$;\\; $4x_2 - 5(0) = 2 \\implies x_2 = \\frac{1}{2}$;\\; $2x_1 - \\frac{1}{2} + 0 = 1 \\implies x_1 = \\frac{3}{4}$."
+      "Forward solve $Ly = b$: $y_1 = 1$; $2y_1 + y_2 = 4 \\implies y_2 = 2$; $-3y_1 - y_2 + y_3 = -5 \\implies y_3 = 0$. So $y = (1, 2, 0)^T$.",
+      "Backward solve $Ux = y$: $6x_3 = 0 \\implies x_3 = 0$; $4x_2 - 5(0) = 2 \\implies x_2 = \\frac{1}{2}$; $2x_1 - \\frac{1}{2} + 0 = 1 \\implies x_1 = \\frac{3}{4}$."
     ],
     answer: "$L = \\begin{pmatrix}1&0&0\\\\2&1&0\\\\-3&-1&1\\end{pmatrix},\\ U = \\begin{pmatrix}2&-1&3\\\\0&4&-5\\\\0&0&6\\end{pmatrix},\\ x = \\left(\\tfrac{3}{4},\\, \\tfrac{1}{2},\\, 0\\right)^T$."
   },
@@ -71,7 +71,7 @@ window.MA101_PROBLEMS = [
       "(b) Set $k = 1$: $[B\\mid I]$ after $R_2 - 2R_1$ and $R_3 + R_1$ becomes $\\begin{pmatrix} 1&2&-1&1&0&0\\\\0&-3&3&-2&1&0\\\\0&3&1&1&0&1 \\end{pmatrix}$.",
       "Apply $R_3 \\leftarrow R_3 + R_2$ ($[0,0,4\\mid -1,1,1]$), scale $R_3 \\leftarrow \\frac{1}{4}R_3$ and $R_2 \\leftarrow -\\frac{1}{3}R_2$, then eliminate upward ($R_2 + R_3$, $R_1 + R_3 - 2R_2$) to isolate $B^{-1}$."
     ],
-    answer: "(a) Invertible iff $k \\neq 13$.\\; (b) $B^{-1} = \\frac{1}{12}\\begin{pmatrix} -1 & 5 & -3 \\\\ 5 & -1 & 3 \\\\ -3 & 3 & 3 \\end{pmatrix}$."
+    answer: "(a) Invertible iff $k \\neq 13$. (b) $B^{-1} = \\frac{1}{12}\\begin{pmatrix} -1 & 5 & -3 \\\\ 5 & -1 & 3 \\\\ -3 & 3 & 3 \\end{pmatrix}$."
   },
   {
     id: "ps1_05", set: "PS1", num: "PS1 · Q5", unit: "U2", difficulty: "Hard",
@@ -101,7 +101,7 @@ window.MA101_PROBLEMS = [
       "(d) $W_4 = \\{x(y-z)=0\\}$: **NO**. Both $u=(1,0,0)$ and $v=(0,1,0)$ lie in $W_4$ (since $0=0$), yet $u+v = (1,1,0)$ gives $xy = 1 \\neq 0 = xz$.",
       "(e) $W_5$: **YES**. $W_5 = \\{t(1,1,1) : t\\in\\mathbb{R}\\} = L(\\{(1,1,1)\\})$, which contains $0$ and is closed under $+$ and $\\alpha\\cdot$."
     ],
-    answer: "Subspaces: **(a) $W_1$** and **(e) $W_5$**.\\; Not subspaces: **(b), (c), (d)**."
+    answer: "Subspaces: **(a) $W_1$** and **(e) $W_5$**. Not subspaces: **(b), (c), (d)**."
   },
   {
     id: "ps1_07", set: "PS1", num: "PS1 · Q7", unit: "U1", difficulty: "Medium",
@@ -129,7 +129,7 @@ window.MA101_PROBLEMS = [
       "Express any vector in $W$ using free parameters $x, w \\in \\mathbb{R}$: $(x, y, z, w) = (x, x, -2x-w, w) = x(1,1,-2,0) + w(0,0,-1,1)$.",
       "Thus $B = \\{(1,1,-2,0),\\, (0,0,-1,1)\\}$ spans $W$. Check L.I.: $a(1,1,-2,0)+b(0,0,-1,1)=(a,a,-2a-b,b)=(0,0,0,0) \\implies a=0, b=0$."
     ],
-    answer: "Basis $= \\{(1, 1, -2, 0),\\, (0, 0, -1, 1)\\}$,\\; $\\dim(W) = 2$."
+    answer: "Basis $= \\{(1, 1, -2, 0),\\, (0, 0, -1, 1)\\}$, $\\dim(W) = 2$."
   },
   {
     id: "ps1_09", set: "PS1", num: "PS1 · Q9", unit: "U1", difficulty: "Medium",
@@ -143,7 +143,7 @@ window.MA101_PROBLEMS = [
       "(b) Basis of $S$: $n$ diagonal matrices $E_{ii}$ ($1\\le i\\le n$) plus $\\binom{n}{2}$ symmetric pairs $E_{ij}+E_{ji}$ ($1\\le i<j\\le n$). Total $= n + \\frac{n(n-1)}{2} = \\frac{n(n+1)}{2}$.",
       "Basis of $K$: every diagonal entry satisfies $a_{ii} = -a_{ii} \\implies a_{ii}=0$. Free entries are strictly upper-triangular ($1\\le i<j\\le n$), spanned by L.I. matrices $E_{ij}-E_{ji}$. Total $= \\frac{n(n-1)}{2}$."
     ],
-    answer: "$S, K$ are subspaces;\\; $\\dim(S) = \\frac{n(n+1)}{2}$,\\; $\\dim(K) = \\frac{n(n-1)}{2}$."
+    answer: "$S, K$ are subspaces; $\\dim(S) = \\frac{n(n+1)}{2}$, $\\dim(K) = \\frac{n(n-1)}{2}$."
   },
   {
     id: "ps1_10", set: "PS1", num: "PS1 · Q10", unit: "U1", difficulty: "Medium",
@@ -157,7 +157,7 @@ window.MA101_PROBLEMS = [
       "Condition $p(1) = 0 \\implies c_0 = 0$. Condition $p'(1) = 0 \\implies c_1 = 0$.",
       "Therefore $p(x) = c_2(x-1)^2 + c_3(x-1)^3$ with $c_2, c_3 \\in \\mathbb{R}$ free! Since $(x-1)^2$ and $(x-1)^3$ have distinct degrees $2$ and $3$, they are L.I."
     ],
-    answer: "Basis $= \\{(x-1)^2,\\, (x-1)^3\\}$ (equivalently $\\{(x-1)^2,\\, x(x-1)^2\\}$),\\; $\\dim(W) = 2$."
+    answer: "Basis $= \\{(x-1)^2,\\, (x-1)^3\\}$ (equivalently $\\{(x-1)^2,\\, x(x-1)^2\\}$), $\\dim(W) = 2$."
   },
   {
     id: "ps1_11", set: "PS1", num: "PS1 · Q11", unit: "U1", difficulty: "Medium",
@@ -171,13 +171,13 @@ window.MA101_PROBLEMS = [
       "Apply $R_2 \\leftarrow R_2 - 2R_1$ and $R_3 \\leftarrow R_3 - R_1$: $\\begin{pmatrix} 1&2&0&1\\\\0&-3&3&0\\\\0&-3&3&0\\\\0&3&-3&0 \\end{pmatrix}$.",
       "Eliminate rows 3 and 4 using $R_2$: rows 3 and 4 become ALL ZEROS! Indeed, $w_1 = u_2 - u_1 \\in U$ and $w_2 = 2u_1 - u_2 \\in U$, so $U = W = U + W$!"
     ],
-    answer: "$\\dim U = \\dim W = 2$;\\; $U + W = U$ has basis $\\{(1,2,0,1),\\, (2,1,3,2)\\}$ and $\\dim(U+W) = 2$."
+    answer: "$\\dim U = \\dim W = 2$; $U + W = U$ has basis $\\{(1,2,0,1),\\, (2,1,3,2)\\}$ and $\\dim(U+W) = 2$."
   },
   {
     id: "ps1_12", set: "PS1", num: "PS1 · Q12", unit: "U1", difficulty: "Easy",
     title: "Linear Independence Test in Polynomial Space P₂(ℝ)",
     nodes: ["span_li", "gauss_elim", "ref_rref"],
-    statement: "Determine whether $S = \\{p_1, p_2, p_3\\} \\subset P_2(\\mathbb{R})$ is L.I. or L.D., where $p_1 = 1+2x-x^2$,\\; $p_2 = 2+5x+x^2$,\\; $p_3 = -1-3x-4x^2$.",
+    statement: "Determine whether $S = \\{p_1, p_2, p_3\\} \\subset P_2(\\mathbb{R})$ is L.I. or L.D., where $p_1 = 1+2x-x^2$, $p_2 = 2+5x+x^2$, $p_3 = -1-3x-4x^2$.",
     hint: "Set $c_1 p_1 + c_2 p_2 + c_3 p_3 = 0$, equate coefficients of $1, x, x^2$, and row-reduce the $3\\times 3$ coordinate matrix.",
     steps: [
       "Equating coefficients of $1, x, x^2$ in $c_1 p_1 + c_2 p_2 + c_3 p_3 = 0$ yields the homogeneous system with matrix $A = \\begin{pmatrix} 1 & 2 & -1 \\\\ 2 & 5 & -3 \\\\ -1 & 1 & -4 \\end{pmatrix}$.",
@@ -199,7 +199,7 @@ window.MA101_PROBLEMS = [
       "Equating $AB = BA$ entrywise: $a = a+c \\implies c = 0$, and $a+b = b+d \\implies a = d$.",
       "Hence $A = \\begin{pmatrix} a & b \\\\ 0 & a \\end{pmatrix} = a\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} + b\\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ with $a,b\\in\\mathbb{R}$."
     ],
-    answer: "$W$ is a subspace with spanning set (and basis) $\\left\\{\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix},\\, \\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}\\right\\}$,\\; $\\dim W = 2$."
+    answer: "$W$ is a subspace with spanning set (and basis) $\\left\\{\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix},\\, \\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}\\right\\}$, $\\dim W = 2$."
   },
   {
     id: "ps1_14", set: "PS1", num: "PS1 · Q14", unit: "U1", difficulty: "Easy",
@@ -214,7 +214,7 @@ window.MA101_PROBLEMS = [
       "Sum: $W_1 + W_2$ is spanned by $\\{(1,1,0), (0,0,1), (1,0,0), (0,1,1)\\}$. By the dimension formula, $\\dim(W_1+W_2) = 2 + 2 - 1 = 3 = \\dim(\\mathbb{R}^3)$.",
       "Indeed, $\\{(1,1,0), (0,0,1), (1,0,0)\\}$ are L.I. (3 L.I. vectors in $\\mathbb{R}^3$ form a basis), so $W_1 + W_2 = \\mathbb{R}^3$."
     ],
-    answer: "Basis($W_1\\cap W_2$) $= \\{(1,1,1)\\}$;\\; Basis($W_1+W_2$) $= \\{(1,1,0), (0,0,1), (1,0,0)\\}$ (so $W_1+W_2 = \\mathbb{R}^3$)."
+    answer: "Basis($W_1\\cap W_2$) $= \\{(1,1,1)\\}$; Basis($W_1+W_2$) $= \\{(1,1,0), (0,0,1), (1,0,0)\\}$ (so $W_1+W_2 = \\mathbb{R}^3$)."
   },
   {
     id: "ps1_15", set: "PS1", num: "PS1 · Q15", unit: "U1", difficulty: "Medium",
@@ -224,12 +224,12 @@ window.MA101_PROBLEMS = [
     statement: "Let $W_1 = \\text{span}\\{(1,1,0),(0,1,1)\\}$ and $W_2 = \\text{span}\\{(1,0,1),(0,1,-1)\\}$. Find a basis for $W_1 \\cap W_2$ and $W_1 + W_2$. Is $W_1 + W_2 = \\mathbb{R}^3$?",
     hint: "Equate linear combinations $a(1,1,0)+b(0,1,1) = c(1,0,1)+d(0,1,-1)$ (or take plane normal equations $x-y+z=0$ and $-x+y+z=0$!).",
     steps: [
-      "Equate $a(1,1,0) + b(0,1,1) = c(1,0,1) + d(0,1,-1)$: componentwise $a = c$,\\; $a + b = d$,\\; $b = c - d$.",
+      "Equate $a(1,1,0) + b(0,1,1) = c(1,0,1) + d(0,1,-1)$: componentwise $a = c$, $a + b = d$, $b = c - d$.",
       "Substitute $c = a$ and $d = a + b$ into the 3rd equation: $b = a - (a + b) = -b \\implies 2b = 0 \\implies b = 0$.",
       "Thus $c = d = a$, so every vector in $W_1\\cap W_2$ is $a(1,1,0)$! Check: $(1,1,0) = (1,0,1)+(0,1,-1) \\in W_2$. Hence Basis($W_1\\cap W_2$) $= \\{(1,1,0)\\}$ ($\\dim = 1$).",
       "By the dimension formula, $\\dim(W_1+W_2) = 2 + 2 - 1 = 3 = \\dim(\\mathbb{R}^3)$, so **YES**, $W_1 + W_2 = \\mathbb{R}^3$! Since $(1,1,0),(0,1,1),(1,0,1)$ are L.I., they form a basis of $W_1+W_2$."
     ],
-    answer: "Basis($W_1\\cap W_2$) $= \\{(1,1,0)\\}$;\\; Basis($W_1+W_2$) $= \\{(1,1,0),(0,1,1),(1,0,1)\\}$;\\; **Yes**, $W_1+W_2 = \\mathbb{R}^3$."
+    answer: "Basis($W_1\\cap W_2$) $= \\{(1,1,0)\\}$; Basis($W_1+W_2$) $= \\{(1,1,0),(0,1,1),(1,0,1)\\}$; **Yes**, $W_1+W_2 = \\mathbb{R}^3$."
   },
 
   // =========================================================================
@@ -249,7 +249,7 @@ window.MA101_PROBLEMS = [
       "(b) $X = [0,1]$ is **CLOSED** (its complement $(-\\infty,0)\\cup(1,\\infty)$ is open) and NOT open ($0$ has no $(-\\varepsilon,\\varepsilon)\\subseteq [0,1]$).",
       "$Y = (0,1)$ is **OPEN** (for any $y\\in(0,1)$, $\\varepsilon=\\frac{1}{2}\\min\\{y,1-y\\}$ works) and NOT closed (complement $(-\\infty,0]\\cup[1,\\infty)$ is not open at $0,1$)."
     ],
-    answer: "$X = [0,1]$ (**closed only**);\\; $Y = (0,1)$ (**open only**)."
+    answer: "$X = [0,1]$ (**closed only**); $Y = (0,1)$ (**open only**)."
   },
   {
     id: "ps2_02", set: "PS2", num: "PS2 · Q2", unit: "U3", difficulty: "Easy",
@@ -270,7 +270,7 @@ window.MA101_PROBLEMS = [
     title: "Three Sequence Limits: Rationalization, Dominance & Squeeze",
     nodes: ["archimedean", "seq_conv", "squeeze"],
     viz: { tab: "seq", preset: "ps2_q3" },
-    statement: "Determine convergence and compute limits for: (a) $a_n = \\sqrt{n^2+5n} - n$;\\; (b) $b_n = \\frac{4^n + (-3)^n}{4^{n+1} + 3^n}$;\\; (c) $c_n = \\frac{n!}{n^n}$.",
+    statement: "Determine convergence and compute limits for: (a) $a_n = \\sqrt{n^2+5n} - n$; (b) $b_n = \\frac{4^n + (-3)^n}{4^{n+1} + 3^n}$; (c) $c_n = \\frac{n!}{n^n}$.",
     hint: "(a) Multiply by conjugate; (b) divide top & bottom by $4^n$ and use $|a|<1 \\implies a^n\\to 0$; (c) expand $n!/n^n = (1/n)(2/n)\\cdots(n/n) \\le 1/n$!",
     steps: [
       "(a) Rationalize: $a_n = \\frac{(\\sqrt{n^2+5n}-n)(\\sqrt{n^2+5n}+n)}{\\sqrt{n^2+5n}+n} = \\frac{5n}{n\\sqrt{1+5/n}+n} = \\frac{5}{\\sqrt{1+5/n}+1} \\xrightarrow{n\\to\\infty} \\frac{5}{1+1} = \\frac{5}{2}$.",
@@ -279,7 +279,7 @@ window.MA101_PROBLEMS = [
       "(c) Rewrite $c_n = \\frac{1}{n}\\cdot\\frac{2}{n}\\cdot\\frac{3}{n}\\cdots\\frac{n}{n}$. Since every factor $\\frac{k}{n} \\le 1$ ($2\\le k\\le n$), we have $0 < c_n \\le \\frac{1}{n}$.",
       "Since $\\lim 0 = 0$ and $\\lim \\frac{1}{n} = 0$, by the Squeeze Theorem, $\\lim c_n = 0$."
     ],
-    answer: "(a) Converges to $\\frac{5}{2}$;\\; (b) Converges to $\\frac{1}{4}$;\\; (c) Converges to $0$."
+    answer: "(a) Converges to $\\frac{5}{2}$; (b) Converges to $\\frac{1}{4}$; (c) Converges to $0$."
   },
   {
     id: "ps2_04", set: "PS2", num: "PS2 · Q4", unit: "U3", difficulty: "Medium",
@@ -345,7 +345,7 @@ window.MA101_PROBLEMS = [
     title: "Three Infinite Series Tests (Ratio, Root & Limit e)",
     nodes: ["cft_cst", "abs_alt", "ratio_root"],
     viz: { tab: "seq", preset: "ps2_q8" },
-    statement: "Determine convergence or divergence (stating the test used): (a) $\\sum_{n=1}^\\infty \\frac{n^3 3^n}{n!}$;\\; (b) $\\sum_{n=1}^\\infty \\left(\\frac{n}{n+1}\\right)^{n^2}$;\\; (c) $\\sum_{n=1}^\\infty \\frac{2^n n!}{n^n}$.",
+    statement: "Determine convergence or divergence (stating the test used): (a) $\\sum_{n=1}^\\infty \\frac{n^3 3^n}{n!}$; (b) $\\sum_{n=1}^\\infty \\left(\\frac{n}{n+1}\\right)^{n^2}$; (c) $\\sum_{n=1}^\\infty \\frac{2^n n!}{n^n}$.",
     hint: "(a) & (c) scream **Ratio Test** because of $n!$; (b) screams **Root Test** because of the exponent $n^2$!",
     steps: [
       "(a) **Ratio Test**: $\\frac{a_{n+1}}{a_n} = \\frac{(n+1)^3 3^{n+1}}{(n+1)!} \\cdot \\frac{n!}{n^3 3^n} = \\frac{3}{n+1}\\left(1+\\frac{1}{n}\\right)^3 \\xrightarrow{n\\to\\infty} 0\\cdot 1 = 0 < 1$. Converges!",
@@ -353,7 +353,7 @@ window.MA101_PROBLEMS = [
       "(c) **Ratio Test**: $\\frac{a_{n+1}}{a_n} = \\frac{2^{n+1}(n+1)!}{(n+1)^{n+1}} \\cdot \\frac{n^n}{2^n n!} = 2 \\cdot \\frac{n^n}{(n+1)^n} = \\frac{2}{(1+1/n)^n} \\xrightarrow{n\\to\\infty} \\frac{2}{e}$.",
       "Since $e \\approx 2.718 > 2$, we have $\\rho = \\frac{2}{e} < 1$. Therefore (c) ALSO **Converges**!"
     ],
-    answer: "(a) **Converges** (Ratio, $\\rho=0$);\\; (b) **Converges** (Root, $\\rho=1/e$);\\; (c) **Converges** (Ratio, $\\rho=2/e < 1$)."
+    answer: "(a) **Converges** (Ratio, $\\rho=0$); (b) **Converges** (Root, $\\rho=1/e$); (c) **Converges** (Ratio, $\\rho=2/e < 1$)."
   },
   {
     id: "ps2_09", set: "PS2", num: "PS2 · Q9", unit: "U4", difficulty: "Medium",
@@ -375,7 +375,7 @@ window.MA101_PROBLEMS = [
     id: "ps2_10", set: "PS2", num: "PS2 · Q10", unit: "U4", difficulty: "Hard",
     title: "Classify 3 Alternating Series (Absolute, Conditional, Divergent)",
     nodes: ["nth_term_cauchy", "comp_lct", "p_series", "abs_alt"],
-    statement: "Classify as absolutely convergent, conditionally convergent, or divergent: (a) $\\sum \\frac{(-1)^n\\cos(n\\pi/3)}{n^{3/2}}$;\\; (b) $\\sum (-1)^n (e^{1/n}-1)$;\\; (c) $\\sum (-1)^n(\\sqrt{n^2+n}-n)$.",
+    statement: "Classify as absolutely convergent, conditionally convergent, or divergent: (a) $\\sum \\frac{(-1)^n\\cos(n\\pi/3)}{n^{3/2}}$; (b) $\\sum (-1)^n (e^{1/n}-1)$; (c) $\\sum (-1)^n(\\sqrt{n^2+n}-n)$.",
     hint: "(a) Bound $|\\cos|\\le 1$; (b) LCT $|a_n|$ with $1/n$ + Leibniz test; (c) check $\\lim a_n$ first!",
     steps: [
       "(a) $|a_n| = \\frac{|\\cos(n\\pi/3)|}{n^{3/2}} \\le \\frac{1}{n^{3/2}}$. Since $\\sum \\frac{1}{n^{3/2}}$ converges ($p = 3/2 > 1$), $\\sum |a_n|$ converges by Comparison $\\implies$ **Absolutely Convergent**.",
@@ -383,7 +383,7 @@ window.MA101_PROBLEMS = [
       "(b) Test ordinary convergence: $b_n = e^{1/n}-1$ is positive, strictly decreasing ($\\frac{1}{n+1} < \\frac{1}{n} \\implies b_{n+1} < b_n$), and $\\lim b_n = e^0 - 1 = 0$. By the Alternating Series (Leibniz) Test, $\\sum (-1)^n b_n$ converges $\\implies$ **Conditionally Convergent**.",
       "(c) Rationalize: $\\sqrt{n^2+n}-n = \\frac{n}{\\sqrt{n^2+n}+n} = \\frac{1}{\\sqrt{1+1/n}+1} \\to \\frac{1}{2} \\neq 0$. Thus $|a_n| \\to \\frac{1}{2} \\neq 0$, so $\\lim a_n \\neq 0$ $\\implies$ **Divergent** ($n$-th term test)."
     ],
-    answer: "(a) **Absolutely Convergent**;\\; (b) **Conditionally Convergent**;\\; (c) **Divergent**."
+    answer: "(a) **Absolutely Convergent**; (b) **Conditionally Convergent**; (c) **Divergent**."
   },
   {
     id: "ps2_11", set: "PS2", num: "PS2 · Q11", unit: "U4", difficulty: "Medium",
@@ -482,7 +482,7 @@ window.MA101_PROBLEMS = [
     steps: [
       "By Theorem (Differentiability $\\implies$ Continuity), $f$ must be continuous at $x = 1$: $\\text{LHL} = f(1) = 1^2 + 3(1) + p = 4 + p$, and $\\text{RHL} = q(1) + 2 = q + 2$.",
       "Equating gives $4 + p = q + 2 \\implies q - p = 2$.",
-      "Equate derivatives at $x = 1$: $\\text{LHD} = \\lim_{h\\to 0^-} \\frac{(1+h)^2+3(1+h)+p - (4+p)}{h} = \\lim_{h\\to 0^-}(5 + h) = 5$;\\; $\\text{RHD} = \\lim_{h\\to 0^+} \\frac{q(1+h)+2 - (q+2)}{h} = q$.",
+      "Equate derivatives at $x = 1$: $\\text{LHD} = \\lim_{h\\to 0^-} \\frac{(1+h)^2+3(1+h)+p - (4+p)}{h} = \\lim_{h\\to 0^-}(5 + h) = 5$; $\\text{RHD} = \\lim_{h\\to 0^+} \\frac{q(1+h)+2 - (q+2)}{h} = q$.",
       "Thus $q = 5$, and from $q - p = 2$, $p = 3$. Hence $p + q = 3 + 5 = 8$."
     ],
     answer: "$p = 3,\\; q = 5 \\implies p + q = 8$."
@@ -603,7 +603,7 @@ window.MA101_PROBLEMS = [
       "Case 2 ($c \\notin \\mathbb{Q}$, so $f(c) = 0$): By density of $\\mathbb{Q}$ in $\\mathbb{R}$, choose rationals $q_n \\in (c - \\frac{1}{n}, c + \\frac{1}{n})$. Then $q_n \\to c$, yet $f(q_n) = 1 \\to 1 \\neq 0 = f(c)$.",
       "By the Sequential Criterion, $f$ is discontinuous at EVERY $c \\in \\mathbb{R}$!"
     ],
-    answer: "Points of continuity: **None ($\\emptyset$)**;\\; Points of discontinuity: **all of $\\mathbb{R}$**."
+    answer: "Points of continuity: **None ($\\emptyset$)**; Points of discontinuity: **all of $\\mathbb{R}$**."
   },
   {
     id: "hw_03", set: "HW", num: "Notes · p.33", unit: "U5", difficulty: "Hard",

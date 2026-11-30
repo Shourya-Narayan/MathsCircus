@@ -51,7 +51,7 @@
     spotlightProbId: null,
     includeAncestors: false,
     unitFilter: "ALL",
-    vp: { x: 40, y: 74, scale: 0.90 }, // spacious framing below top spotlight bar
+    vp: { x: 108, y: 128, scale: 0.86 }, // clears top spotlight bar & bottom unit dock cleanly
 
     // Problems
     psSet: "ALL",
@@ -791,7 +791,7 @@
       applyViewportTransform();
     });
     document.getElementById("zoom-fit").addEventListener("click", function () {
-      state.vp = { x: 40, y: 74, scale: 0.90 };
+      state.vp = { x: 108, y: 128, scale: 0.86 };
       applyViewportTransform();
     });
     document.getElementById("inspector-close").addEventListener("click", closeNodeInspector);

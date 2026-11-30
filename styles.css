@@ -334,8 +334,8 @@ code {
   transition: opacity 0.3s ease, filter 0.3s ease;
 }
 .const-node.dimmed {
-  opacity: 0.13;
-  filter: saturate(0.2);
+  opacity: 0.2;
+  filter: saturate(0.25);
 }
 .const-node:hover .node-card {
   stroke: var(--cyan);
@@ -409,32 +409,32 @@ code {
 /* Floating Problem Spotlight Bar */
 .spotlight-bar {
   position: absolute;
-  top: 14px;
+  top: 10px;
   left: 16px;
-  max-width: min(740px, calc(100% - 32px));
+  max-width: min(1040px, calc(100% - 32px));
   background: var(--bg-glass);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 10px 12px;
+  border-radius: 13px;
+  padding: 7px 11px;
   box-shadow: var(--shadow-md);
   z-index: 20;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 .spotlight-bar-top {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 .spotlight-kicker {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -444,14 +444,18 @@ code {
 .spotlight-select {
   flex: 1;
   min-width: 240px;
+  max-width: 520px;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 6px 10px;
-  font-size: 12.5px;
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 12.2px;
   color: var(--text);
   outline: none;
   cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .spotlight-select:focus { border-color: var(--gold); }
 .spotlight-chain-btn, .spotlight-clear-btn {
@@ -481,15 +485,18 @@ code {
 .spotlight-quick-row {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  gap: 5px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
 }
 .quick-lbl {
   font-size: 11px;
   color: var(--text-muted);
   margin-right: 2px;
+  white-space: nowrap;
 }
 .quick-chip {
+  white-space: nowrap;
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--text-soft);
@@ -622,7 +629,7 @@ code {
   right: 16px;
   bottom: 14px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 5px;
   z-index: 20;
 }
@@ -648,7 +655,7 @@ code {
   position: absolute;
   top: 12px;
   right: 12px;
-  bottom: 12px;
+  bottom: 62px;
   width: min(460px, calc(100% - 24px));
   background: var(--bg-glass);
   backdrop-filter: blur(22px);
@@ -656,7 +663,7 @@ code {
   border: 1px solid var(--border-strong);
   border-radius: 16px;
   box-shadow: var(--shadow-lg);
-  z-index: 30;
+  z-index: 35;
   display: flex;
   flex-direction: column;
   transform: translateX(calc(100% + 28px));
@@ -701,10 +708,17 @@ code {
   border: 1px solid var(--border-strong);
   border-left: 3px solid var(--cyan);
   border-radius: 10px;
-  padding: 12px 14px;
+  padding: 10px 12px;
   margin: 12px 0 16px;
   overflow-x: auto;
   text-align: center;
+}
+.formula-box .katex-display {
+  margin: 4px 0;
+  font-size: 0.93em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 4px;
 }
 .ins-section-label {
   font-family: var(--font-mono);
